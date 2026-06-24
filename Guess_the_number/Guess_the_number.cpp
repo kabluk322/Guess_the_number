@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 int main()
@@ -14,6 +15,10 @@ int main()
     cout << "Угадай его за минимальное число попыток. \n";
     int usernum;
     int count = 0;
+    vector<string> randomwords = {
+        "Так держать!", "Почти получилось!", "Ещё чуть-чуть!", "Ещё немного!", "Осталось немножко!"
+    };
+    vector<string> remember;
     while (1) {
         do
         {
@@ -35,5 +40,12 @@ int main()
                 " за " << count << " попыток.\n";
             break;
         }
+        if (remember.empty()) {
+            remember = randomwords;
+        }
+        int randomindex = rand() % remember.size();
+        cout << remember[randomindex] << "\n";
+
+        remember.erase(remember.begin() + randomindex);
     }
 }
